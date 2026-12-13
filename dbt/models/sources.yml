@@ -1,0 +1,11 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    description: One dated snapshot per run of open postings from public career-page APIs.
+    tables:
+      - name: job_postings
+        loaded_at_field: loaded_at
+        freshness:
+          warn_after: {count: 2, period: day}
+          error_after: {count: 8, period: day}

@@ -1,0 +1,14 @@
+# Local Airflow (standalone mode: scheduler, API server and DB in one container).
+# Usage: docker compose up --build  ->  http://localhost:8080 (credentials are printed in the logs)
+services:
+  airflow:
+    build: .
+    command: standalone
+    ports: ["8080:8080"]
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/project/dags
+      JOBS_PROJECT_DIR: /opt/project
+      JOBS_DB: /opt/project/data/jobs.duckdb
+    volumes:
+      - ./:/opt/project

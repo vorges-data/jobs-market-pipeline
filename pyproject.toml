@@ -1,0 +1,16 @@
+[project]
+name = "jobs-market-pipeline"
+version = "0.1.0"
+description = "ELT pipeline (Python + DuckDB + dbt + Airflow) that tracks the European data & AI job market from public career-page APIs."
+requires-python = ">=3.11"
+dependencies = ["duckdb>=1.1", "dbt-core>=1.9", "dbt-duckdb>=1.9", "pyyaml>=6"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

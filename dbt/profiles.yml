@@ -1,0 +1,7 @@
+jobs_market:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('JOBS_DB', '../data/jobs.duckdb') }}"
+      threads: 4

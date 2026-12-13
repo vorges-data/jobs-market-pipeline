@@ -1,0 +1,18 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run pytest -q
+      - name: dbt build on offline fixtures (seeds, models, tests)
+        env:
+          JOBS_DB: ${{ github.workspace }}/data/ci.duckdb
+        run: |
+          uv run python ingestion/extract.py --db "$JOBS_DB" --fixture tests/fixtures/snapshot_a.json --snapshot-date 2026-12-06
+          uv run python ingestion/extract.py --db "$JOBS_DB" --fixture tests/fixtures/snapshot_b.json --snapshot-date 2026-12-13
+          cd dbt && uv run dbt deps && uv run dbt build

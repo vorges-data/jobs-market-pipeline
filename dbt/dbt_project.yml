@@ -1,0 +1,23 @@
+name: jobs_market
+version: "0.1.0"
+config-version: 2
+profile: jobs_market
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+vars:
+  target_countries: ["Germany", "Netherlands", "Ireland", "Sweden", "Austria", "Italy"]
+  target_role_families: ["ai_engineering", "machine_learning", "data_engineering", "analytics", "data_science"]
+
+models:
+  jobs_market:
+    staging: {+materialized: view}
+    intermediate: {+materialized: view}
+    marts: {+materialized: table}
+
+seeds:
+  jobs_market:
+    role_rules:
+      +column_types: {priority: integer}

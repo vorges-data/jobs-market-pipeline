@@ -1,0 +1,25 @@
+# Public career-page APIs. `board` is the company's board token.
+greenhouse:
+  - {company: adyen, board: adyen}
+  - {company: n26, board: n26}
+  - {company: helsing, board: helsing}
+  - {company: anthropic, board: anthropic}
+  - {company: scout24, board: scout24}
+  - {company: celonis, board: celonis}
+  - {company: stripe, board: stripe}
+  - {company: databricks, board: databricks}
+  - {company: datadog, board: datadog}
+  - {company: mongodb, board: mongodb}
+  - {company: cloudflare, board: cloudflare}
+  - {company: elastic, board: elastic}
+  - {company: gitlab, board: gitlab}
+  - {company: okta, board: okta}
+  - {company: sumup, board: sumup}
+ashby:
+  - {company: openai, board: openai}
+  - {company: n8n, board: n8n}
+  - {company: lovable, board: lovable}
+  - {company: cohere, board: cohere}
+  - {company: elevenlabs, board: elevenlabs}
+  - {company: synthesia, board: synthesia}
+  - {company: supabase, board: supabase}

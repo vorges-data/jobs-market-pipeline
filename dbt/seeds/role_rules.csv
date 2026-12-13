@@ -1,0 +1,11 @@
+priority,role_family,pattern
+0,security,security (engineer|architect|analyst)
+1,ai_engineering,(ai|llm|genai|generative|agentic).*engineer|applied ai|forward deployed|ai architect|ai solutions
+2,machine_learning,machine learning|\bml\b|mlops|research engineer|research scientist
+3,data_engineering,data engineer|analytics engineer|data platform|data infrastructure|etl
+4,data_science,data scien
+5,analytics,data analyst|business intelligence|\bbi\b|people analytics|insights|analytics
+6,software_engineering,software engineer|backend|frontend|full.?stack|developer|devops|sre|platform engineer
+7,security,security
+8,product_design,product manager|designer|design
+9,go_to_market,sales|account|marketing|customer success|partnership|recruit|solutions engineer
